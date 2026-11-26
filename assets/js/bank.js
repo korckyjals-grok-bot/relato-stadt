@@ -1,4 +1,4 @@
-/* Mein Tag in der Stadt — banco de práctica (determinista). v1.0.1
+/* Mein Tag in der Stadt — banco de práctica (determinista). v1.1.0 (noun = sustantivo que pregunta; no se muestra)
    Tipos: zu (zum/zur), mit (mit dem/der), wo / wohin (im, in der / in den, ins, in die),
    verb (conjugación y verbo en 2.º lugar), haus (nach Hause / zu Hause), cual (¿Cuál frase está bien?),
    hor (escucha y elige), orden (ordena la frase), story (ordena el relato).
@@ -23,7 +23,7 @@
   ];
   ZU.forEach(function (r, k) {
     var p = D.find(r[1]), a = D.zu(p);
-    add({ id: 'zu-' + k, kind: 'mc', type: 'zu', topic: 'zu', grp: p.n, src: !!r[2], fast: true, pic: p.i,
+    add({ id: 'zu-' + k, noun: p.n, kind: 'mc', type: 'zu', topic: 'zu', grp: p.n, src: !!r[2], fast: true, pic: p.i,
       q: 'Completa: ¿zum, zur o zu?', de: r[0], o: ['zum', 'zur', 'zu'], a: a, say: fill(r[0], a),
       help: p.n + ' = ' + p.es + '. zum → palabras con der o das · zur → palabras con die.',
       e: '<b>' + p.g + ' ' + p.n + '</b> → <b>' + a + ' ' + p.n + '</b> (' + (a === 'zur' ? 'zu + der' : 'zu + dem') + '). 💡 der/das → zum · die → zur.' });
@@ -39,7 +39,7 @@
   ];
   MIT.forEach(function (r, k) {
     var p = D.find(r[1]), a = D.mit(p);
-    add({ id: 'mit-' + k, kind: 'mc', type: 'mit', topic: 'mit', grp: 'mit-' + k, src: !!r[2], fast: true, pic: p.i,
+    add({ id: 'mit-' + k, noun: p.n, kind: 'mc', type: 'mit', topic: 'mit', grp: 'mit-' + k, src: !!r[2], fast: true, pic: p.i,
       q: 'Completa: ¿mit dem, mit der o mit das?', de: r[0], o: ['mit dem', 'mit der', 'mit das'], a: a, say: fill(r[0], a),
       help: p.n + ' = ' + p.es + '. Después de mit va dativo: der/das → dem · die → der.',
       e: '<b>' + p.g + ' ' + p.n + '</b> → <b>' + a + ' ' + p.n + '</b>. 💡 mit + Dativ: der/das → mit dem · die → mit der. «mit das» no existe.' });
@@ -61,7 +61,7 @@
   WO.forEach(function (r, k) {
     var p = D.find(r[1]), a = D.wo(p), o = WO_O[p.g].slice();
     if (startsBlank(r[0])) { a = cap(a); o = o.map(cap); }
-    add({ id: 'wo-' + k, kind: 'mc', type: 'wo', topic: 'in', grp: p.n, src: !!r[2], fast: true, pic: p.i, show: 4,
+    add({ id: 'wo-' + k, noun: p.n, kind: 'mc', type: 'wo', topic: 'in', grp: p.n, src: !!r[2], fast: true, pic: p.i, show: 4,
       q: 'Completa la frase.', de: r[0], o: o, a: a, say: fill(r[0], a),
       help: p.n + ' = ' + p.es + '.' + IN_HELP,
       e: '<b>' + p.g + ' ' + p.n + '</b>. Aquí está quieto → Wo? → <b>' + a + ' ' + p.n + '</b>' + (p.g === 'die' ? '.' : ' (im = in + dem).') });
@@ -73,7 +73,7 @@
   ];
   WOHIN.forEach(function (r, k) {
     var p = D.find(r[1]), a = D.wohin(p);
-    add({ id: 'wohin-' + k, kind: 'mc', type: 'wohin', topic: 'in', grp: p.n, src: !!r[2], fast: true, pic: p.i, show: 4,
+    add({ id: 'wohin-' + k, noun: p.n, kind: 'mc', type: 'wohin', topic: 'in', grp: p.n, src: !!r[2], fast: true, pic: p.i, show: 4,
       q: 'Completa la frase.', de: r[0], o: WOHIN_O[p.g].slice(), a: a, say: fill(r[0], a),
       help: p.n + ' = ' + p.es + '.' + IN_HELP,
       e: '<b>' + p.g + ' ' + p.n + '</b>. Aquí va hacia allá → Wohin? → <b>' + a + ' ' + p.n + '</b>' + (a === 'ins' ? ' (ins = in + das).' : '.') });
@@ -94,7 +94,8 @@
     var a = r[1];
     add({ id: 'verb-' + k, kind: 'mc', type: 'verb', topic: 'satz', grp: 'verb-' + k, src: !!r[3], fast: true,
       q: '¿Qué forma del verbo va?', de: r[0], o: [a].concat(r[2]), a: a, say: fill(r[0], a),
-      help: 'Mira quién lo hace: ich → -e · du → -st · er/sie (Tom, Lena, Mama) → -t · wir → -en. A pie → gehen; en un vehículo → fahren.',
+      /* v1.1.0: la Ayuda ya no escribe «gehen» / «fahren» enteros (con «wir» eran la respuesta) */
+      help: 'Mira quién lo hace: ich → -e · du → -st · er/sie (Tom, Lena, Mama) → -t · wir → -en. A pie → geh…; en un vehículo → fahr…',
       e: '✔ ' + fill(r[0], '<b>' + a + '</b>') + ' 💡 El verbo va en 2.º lugar y se conjuga según quién lo hace.' });
   });
 

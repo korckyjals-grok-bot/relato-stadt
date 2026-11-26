@@ -1,4 +1,4 @@
-/* Mein Tag in der Stadt — contenido. v1.0.1
+/* Mein Tag in der Stadt — contenido. v1.1.0
    Fuente: hoja de la clase «relato del día en la ciudad» (7 frases), corregida (ver README).
    Vocabulario extra: lugares y medios de transporte de «In der Stadt unterwegs». */
 (function (g) {
@@ -87,7 +87,7 @@
     { de: 'der Zoo', es: 'sustantivo: solo la primera letra mayúscula.' },
     { de: 'mit dem Taxi', es: 'después de mit va el artículo: mit dem.' }
   ];
-  var D = { STORY: STORY, PLACES: PLACES, VEHICLES: VEHICLES, CARDS: CARDS, WRITE: WRITE, VERSION: '1.0.1' };
+  var D = { STORY: STORY, PLACES: PLACES, VEHICLES: VEHICLES, CARDS: CARDS, WRITE: WRITE, VERSION: '1.1.0' };
   D.find = function (n) { var L = PLACES.concat(VEHICLES); for (var i = 0; i < L.length; i++) if (L[i].n === n) return L[i]; return null; };
   D.zu = function (p) { return p.g === 'die' ? 'zur' : 'zum'; };
   D.mit = function (p) { return p.g === 'die' ? 'mit der' : 'mit dem'; };
