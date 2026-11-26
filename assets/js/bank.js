@@ -1,4 +1,4 @@
-/* Mein Tag in der Stadt — banco de práctica (determinista). v1.1.0 (noun = sustantivo que pregunta; no se muestra)
+/* Mein Tag in der Stadt — banco de práctica (determinista). v1.1.1 (noun = sustantivo que pregunta; no se muestra)
    Tipos: zu (zum/zur), mit (mit dem/der), wo / wohin (im, in der / in den, ins, in die),
    verb (conjugación y verbo en 2.º lugar), haus (nach Hause / zu Hause), cual (¿Cuál frase está bien?),
    hor (escucha y elige), orden (ordena la frase), story (ordena el relato).
@@ -146,10 +146,13 @@
     ['Ich sehe viele Tiere.', ['Ich sehe viele Kinder.', 'Ich habe viele Tiere.']],
     ['Wir fahren mit der U-Bahn zum Museum.', ['Wir fahren mit der Straßenbahn zum Museum.', 'Wir fahren mit der U-Bahn zum Bahnhof.']]
   ];
+  /* v1.1.1 (B1): la Ayuda ya no escribe la frase alemana (era la opción correcta). Repite el audio despacio (0,6) y da solo una pista en español. */
+  var HOR_HINT = ['Habla de ir en bus a la panadería.', 'Después del parque, va en taxi al zoológico.', 'Habla de ir a pie al parque.', 'En el parque juega en el arenero.',
+    'Compra pan y pastel.', 'Va en bus al supermercado y después camina a casa.', 'Ve muchos animales.', 'Vamos en metro al museo.'];
   HOR.forEach(function (r, k) {
     add({ id: 'hor-' + k, kind: 'mc', type: 'hor', topic: 'satz', grp: 'hor-' + k, src: k < 7, fast: false, listen: true, stack: true,
       q: '🎧 Escucha y elige lo que oíste.', o: [r[0]].concat(r[1]), a: r[0], say: r[0],
-      help: 'Se oye: «' + r[0] + '»', e: '✔ <b>' + r[0] + '</b>' });
+      help: 'Lo repito más despacio. Pista: ' + HOR_HINT[k], e: '✔ <b>' + r[0] + '</b>' });
   });
 
   /* ---- 8. Ordena la frase (fichas). acc = órdenes aceptados (todos correctos en alemán) ---- */

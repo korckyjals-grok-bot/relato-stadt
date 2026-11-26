@@ -1,4 +1,4 @@
-/* Mein Tag in der Stadt — lógica pura (sin DOM): puntaje, marca verde, selección sin repetir, cola del Desafío sin tiempo. v1.1.0 */
+/* Mein Tag in der Stadt — lógica pura (sin DOM): puntaje, marca verde, selección sin repetir, cola del Desafío sin tiempo. v1.1.1 */
 (function (g) {
   'use strict';
   var CK = 'aleman_check_relato', BK = 'relato_best', TOPICS = ['zu', 'mit', 'in', 'satz'];

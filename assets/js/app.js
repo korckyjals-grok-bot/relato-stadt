@@ -1,4 +1,4 @@
-/* Mein Tag in der Stadt — interfaz. v1.1.0 (Desafío sin tiempo, como Fahrzeuge 1.1.x y der·die·das Orte 1.1.x) */
+/* Mein Tag in der Stadt — interfaz. v1.1.1 (Desafío sin tiempo, como Fahrzeuge 1.1.x y der·die·das Orte 1.1.x) */
 (function () {
   'use strict';
   var D = window.RELATO_DATA, B = window.RELATO_BANK, E = window.RELATO_ENGINE, SP = window.RelatoSpeech;
@@ -12,15 +12,15 @@
   function store() { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; } catch (e) { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; } }
   var ST = store();
   function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
-  var NOVOICE = '🔇 Este navegador no tiene voz en alemán. Toca 🆘 Ayuda para leer la frase.';
-  function speak(text) {
+  var NOVOICE = '🔇 Este navegador no tiene voz en alemán. 🆘 Ayuda da una pista en español.';
+  function speak(text, rate) {
     try {
       /* speech.js espera a que carguen las voces; solo usa voz alemana (de), nunca inglesa */
       if (!SP) { toast(NOVOICE); return; }
       SP.speak(String(text), {
-        rate: 0.85,
+        rate: rate || 0.85,
         onNoVoice: function () { toast(NOVOICE); },
-        onError: function (e) { var c = e && (e.error || e.message); if (c === 'interrupted' || c === 'canceled') return; toast('🔇 No se pudo reproducir el audio. Toca 🆘 Ayuda para leer la frase.'); }
+        onError: function (e) { var c = e && (e.error || e.message); if (c === 'interrupted' || c === 'canceled') return; toast('🔇 No se pudo reproducir el audio. 🆘 Ayuda da una pista en español.'); }
       });
     } catch (e) { toast('🔇 No se pudo reproducir el audio.'); }
   }
@@ -78,7 +78,7 @@
 
   /* ---------------- PRACTICAR / DESAFÍO ---------------- */
   var cur = null, score = 0, streak = 0, done = 0, missed = [], answered = false, chal = false, timer = null, left = 0, chalT = [], repeatQ = [], picker = null;
-  /* v1.1.0: Desafío sin tiempo (uQueue = 20 preguntas únicas del pozo del Desafío 60 s) */
+  /* v1.1.0: Desafío sin tiempo (uQueue = 10 preguntas únicas del pozo del Desafío 60 s; E.UNTIMED_N) */
   var untimed = false, uQueue = [], uGoal = 0, uIdx = 0, errors = 0, lastFb = null;
   function drawBestU() { var b = E.getUntimedBest(ST); $('bestU').innerHTML = b ? '🧩 Mejor sin tiempo: <b>' + b + '</b> de ' + E.UNTIMED_N : '🧩 Aún no tienes mejor marca en el Desafío sin tiempo.'; }
   function progress() { $('cnt').textContent = untimed ? '📋 Pregunta ' + Math.max(1, Math.min(uIdx, uGoal)) + ' / ' + uGoal : 'Preguntas: ' + done; }
@@ -177,7 +177,12 @@
   $('nx').onclick = function () { if (Date.now() - lock < 400) return; lock = Date.now(); next(); };
   $('bHelp').onclick = function () {
     var h = $('pHelp'), open = h.classList.contains('hid');
-    if (open && cur) h.textContent = '🆘 ' + (cur.help || ''); else h.innerHTML = '';
+    if (open && cur) {
+      /* v1.1.1 (B1): en «Escucha y elige» la Ayuda nunca escribe la frase alemana: repite el audio a 0,6 y da una pista en español */
+      if (cur.listen && !answered) speak(cur.say, 0.6);
+      var nv = cur.listen && !(SP && SP.hasGermanVoice && SP.hasGermanVoice());
+      h.textContent = '🆘 ' + (cur.help || '') + (nv ? ' 🔇 Sin voz en alemán: elige con la pista; la frase se ve después de contestar.' : '');
+    } else h.innerHTML = '';
     h.classList.toggle('hid', !open);
     $('bHelp').textContent = open ? '🙈 Ocultar ayuda' : '🆘 Ayuda'; revealAbove(h, $('pAct'));
   };
